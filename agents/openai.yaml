@@ -1,0 +1,4 @@
+interface:
+  display_name: "提取设计风格 · Design DNA"
+  short_description: "分析参考图的配色、字体、布局和特效，整理成可复用的设计规范"
+  default_prompt: "请用 $design-dna 分析这张截图的配色、字体和布局，整理成中文设计规范。"

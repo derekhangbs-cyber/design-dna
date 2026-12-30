@@ -1,18 +1,13 @@
 ---
 name: design-dna
-description: >-
-  Extract, define, and apply design DNA across three dimensions: design system
-  (tokens), design style (qualitative feel), and visual effects (Canvas, WebGL,
-  3D, particles, shaders, scroll effects, etc.). Use this skill when: (1) a user
-  wants to see the full 3-dimension design structure/schema, (2) a user provides
-  images, screenshots, or URLs of reference designs and wants them analyzed into
-  a structured JSON profile covering all three dimensions, (3) a user has a
-  Design DNA JSON and content and wants a design generated from it, or (4) any
-  combination of these phases. Triggers on "design DNA", "extract design style",
-  "analyze design", "design tokens from reference", "generate design from JSON",
-  "design system from screenshot", "design profile", "style guide JSON",
-  "visual effects analysis", "design with effects", "3d design analysis".
+description: 提取设计风格。分析截图、参考图或网页中的配色、字体、间距、布局和视觉特效，整理成 Design DNA 设计规范或 JSON，按同一风格制作新页面并核对色差。
 ---
+
+# 提取设计风格 · Design DNA
+
+基于 [zanwei/design-dna](https://github.com/zanwei/design-dna/tree/593e39bc9e3652734653bd75544a333d7d43615e) 适配。用中文概括可复用的规则，保留 JSON 字段名。分清实测颜色和估计的字体、间距或动效。若只要求分析，交付规范即可。需要风格迁移时，用用户给的新内容实现并核对。
+
+下面的 `SKILL_ROOT` 指本文件所在目录的绝对路径。已装好 sharp 时跳过依赖安装。新机器首次使用需 Node.js 和 npm，在本技能目录运行 `npm ci --prefix ./scripts --ignore-scripts --no-audit --no-fund`。PowerShell 请用 UTF-8 无 BOM 保存测色 JSON。详见[中文介绍](README.zh-CN.md)。
 
 # Design DNA
 
@@ -54,7 +49,7 @@ When the user provides images, screenshots, or links representing a target desig
 #### Dimension 1: design_system
 - **color**: Do not estimate hex values by eye — perceived colors drift toward familiar palette defaults (often by a ΔE of 10+). When the reference is an image file, measure instead. Resolve `SKILL_ROOT` to the absolute directory containing this `SKILL.md`; never assume the current project directory contains the skill's `scripts/` folder. Use absolute paths for the reference and output, and keep one uniquely named measurement file per reference:
   ```bash
-  npm install --prefix "$SKILL_ROOT/scripts" --silent
+  npm ci --prefix "$SKILL_ROOT/scripts" --ignore-scripts --no-audit --no-fund  # only if sharp is missing
   node "$SKILL_ROOT/scripts/measure-colors.mjs" "$REFERENCE_IMAGE" > "$MEASUREMENT_JSON"
   ```
   Use the measured hexes verbatim in the DNA JSON: map the `background` role to `surface.background`; map `text` to the end of `neutral.scale` that contrasts with the measured background and document that foreground use in `neutral.usage`; and map `accent` to `accent.hex`. Keep both the measured palette and its `measurement` configuration in `design_system.color.measured_palette` and `design_system.color.measurement` so verification can reuse the same clustering configuration. Coverage values are fractions from `0` to `1`. Only fall back to visual sampling when measurement is impossible (for example, a URL-only reference that cannot be screenshotted). Choose primary and secondary colors by semantic role, use accent for CTA emphasis, and order the neutral scale from lightest to darkest regardless of theme.
